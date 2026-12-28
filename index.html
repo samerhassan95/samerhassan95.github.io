@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="UTF-8">
+<title>Samer Hassan — Backend Engineer</title>
+<meta name="description" content="Samer Hassan — Backend / Fullstack Software Engineer in Cairo. Multi-tenant SaaS, production LLM features, payment & compliance integrations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* palette: cool paper + ink, single amber accent, teal secondary — layout: left-aligned editorial hero, asymmetric project grid */
+  :root{
+    --bg: #f3f5f8;
+    --paper: #ffffff;
+    --ink: #11161d;
+    --ink-soft: #4a525e;
+    --line: #dde2e8;
+    --accent: #b8710f;
+    --accent-ink: #7a4a08;
+    --teal: #1f6f6f;
+    --tag-bg: #eef1f5;
+    --c-rose: #c24b7c;
+    --c-rose-ink: #9c2f5c;
+    --c-indigo: #4a5fc1;
+    --c-indigo-ink: #38479c;
+    --c-green: #3fa66b;
+    --c-green-ink: #2a7c4d;
+    --c-purple: #8a63c9;
+    --c-purple-ink: #6a46a8;
+    --shadow: 0 1px 2px rgba(17,22,29,.04), 0 8px 24px rgba(17,22,29,.06);
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "IBM Plex Sans", -apple-system, Segoe UI, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #0d1117;
+      --paper: #151b23;
+      --ink: #e9edf2;
+      --ink-soft: #a3adba;
+      --line: #2a323d;
+      --accent: #e3a74a;
+      --accent-ink: #f1c27d;
+      --teal: #5fc2c2;
+      --tag-bg: #1c2430;
+      --c-rose: #e8839f;
+      --c-rose-ink: #f0a5ba;
+      --c-indigo: #8d9bf0;
+      --c-indigo-ink: #adb7f5;
+      --c-green: #6fd19a;
+      --c-green-ink: #8fe0b2;
+      --c-purple: #c19ff0;
+      --c-purple-ink: #d2b8f5;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #0d1117;
+    --paper: #151b23;
+    --ink: #e9edf2;
+    --ink-soft: #a3adba;
+    --line: #2a323d;
+    --accent: #e3a74a;
+    --accent-ink: #f1c27d;
+    --teal: #5fc2c2;
+    --tag-bg: #1c2430;
+    --c-rose: #e8839f;
+    --c-rose-ink: #f0a5ba;
+    --c-indigo: #8d9bf0;
+    --c-indigo-ink: #adb7f5;
+    --c-green: #6fd19a;
+    --c-green-ink: #8fe0b2;
+    --c-purple: #c19ff0;
+    --c-purple-ink: #d2b8f5;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-ink);}
+  a:hover{color:var(--teal);}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+
+  header.top{
+    position:sticky; top:0; z-index:10;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--line);
+    border-image:linear-gradient(90deg, var(--accent-ink), var(--c-rose-ink,var(--c-rose)), var(--c-indigo-ink,var(--c-indigo)), var(--c-green-ink,var(--c-green)), var(--c-purple-ink,var(--c-purple))) 1;
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; gap:16px;
+  }
+  nav .mark{font-family:var(--font-mono); font-size:14px; color:var(--ink-soft); letter-spacing:.02em;}
+  nav .links{display:flex; gap:20px; font-family:var(--font-mono); font-size:13px;}
+  nav .links a{color:var(--ink-soft); text-decoration:none;}
+  nav .links a:hover{color:var(--accent-ink);}
+
+  .hero{padding:72px 0 56px;}
+  .hero .eyebrow{
+    font-family:var(--font-mono); font-size:13px; color:var(--teal);
+    text-transform:uppercase; letter-spacing:.08em; margin:0 0 18px;
+  }
+  .hero h1{
+    font-family:var(--font-display); font-weight:600; font-size:clamp(2.4rem,6vw,4.2rem);
+    line-height:1.02; margin:0 0 20px; text-wrap:balance; max-width:14ch;
+  }
+  @supports (background-clip: text) or (-webkit-background-clip: text){
+    .hero h1{
+      background:linear-gradient(100deg, var(--accent-ink) 0%, var(--c-rose-ink,var(--c-rose)) 45%, var(--c-indigo-ink,var(--c-indigo)) 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+  }
+  .hero .role{
+    font-size:clamp(1.05rem,2vw,1.3rem); color:var(--ink-soft); max-width:50ch; margin:0 0 28px;
+  }
+  .hero .summary{
+    font-size:1.05rem; max-width:62ch; margin:0 0 32px; color:var(--ink);
+  }
+  .hero .meta{
+    display:flex; flex-wrap:wrap; gap:10px 28px; font-family:var(--font-mono); font-size:13px; color:var(--ink-soft);
+  }
+  .hero .meta span{display:flex; align-items:center; gap:8px;}
+  .hero .meta a{color:var(--ink-soft); text-decoration:underline; text-decoration-color:var(--line);}
+  .hero .meta a:hover{color:var(--accent-ink); text-decoration-color:var(--accent-ink);}
+
+  .copybtn{
+    font-family:var(--font-mono); font-size:12px; border:1px solid var(--line); background:var(--paper);
+    color:var(--ink-soft); padding:3px 9px; border-radius:5px; cursor:pointer;
+  }
+  .copybtn:hover{border-color:var(--accent-ink); color:var(--accent-ink);}
+  .copybtn[data-copied="1"]{border-color:var(--teal); color:var(--teal);}
+
+  section{padding:48px 0;}
+  section + section{border-top:1px solid var(--line);}
+  h2.sectitle{
+    font-family:var(--font-display); font-weight:600; font-size:1.7rem; margin:0 0 8px;
+  }
+  .secnote{color:var(--ink-soft); max-width:62ch; margin:0 0 32px; font-size:.98rem;}
+
+  .work-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:18px;
+  }
+  @media (max-width:720px){.work-grid{grid-template-columns:1fr;}}
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:10px;
+    padding:22px 22px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px;
+  }
+  .card.flagship{grid-column:1 / -1; padding:28px 28px 24px;}
+  .card .kicker{
+    font-family:var(--font-mono); font-size:11px; color:var(--teal); text-transform:uppercase; letter-spacing:.07em;
+  }
+  .card h3{font-family:var(--font-display); font-size:1.3rem; margin:0; font-weight:600;}
+  .card p{margin:0; color:var(--ink-soft); font-size:.95rem;}
+  .card .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
+  .tag{
+    font-family:var(--font-mono); font-size:11px; background:var(--tag-bg); color:var(--ink-soft);
+    padding:3px 8px; border-radius:5px; border:1px solid var(--line);
+  }
+  .card .repo-link{
+    margin-top:auto; font-family:var(--font-mono); font-size:12.5px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px; color:var(--accent-ink); width:fit-content;
+  }
+  .card .repo-link:hover{color:var(--teal);}
+  .card .repo-link::after{content:"↗"; font-size:11px;}
+
+  .cap-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px 32px;}
+  @media (max-width:720px){.cap-grid{grid-template-columns:1fr;}}
+  .cap{display:flex; gap:14px;}
+  .cap .num{font-family:var(--font-mono); color:var(--line); font-size:1.6rem; font-weight:500; line-height:1;}
+  .cap h4{margin:0 0 6px; font-size:1.02rem; font-family:var(--font-body); font-weight:600;}
+  .cap p{margin:0; color:var(--ink-soft); font-size:.93rem;}
+
+  .stack-row{
+    display:flex; flex-wrap:wrap; gap:10px 14px; align-items:baseline; padding:10px 0 10px 14px;
+    border-bottom:1px dashed var(--line); border-left:3px solid var(--card-accent, var(--line));
+    transition:padding-left .2s ease;
+  }
+  .stack-row:hover{padding-left:20px;}
+  .stack-row:last-child{border-bottom:none;}
+  .stack-row .label{font-family:var(--font-mono); font-size:12px; color:var(--card-accent, var(--teal)); min-width:140px; text-transform:uppercase; letter-spacing:.05em;}
+  .stack-row .vals{color:var(--ink-soft); font-size:.95rem;}
+
+  .timeline{display:flex; flex-direction:column; gap:0;}
+  .trow{display:grid; grid-template-columns:170px 1fr; gap:18px; padding:14px 0; border-bottom:1px solid var(--line);}
+  .trow:last-child{border-bottom:none;}
+  @media (max-width:600px){.trow{grid-template-columns:1fr; gap:4px;}}
+  .trow .dates{font-family:var(--font-mono); font-size:12.5px; color:var(--ink-soft); padding-top:3px;}
+  .trow .role{font-weight:600; font-size:.98rem;}
+  .trow .org{color:var(--ink-soft); font-size:.9rem;}
+
+  footer{padding:52px 0 64px;}
+  footer h2.sectitle{margin-bottom:18px;}
+  .contact-row{display:flex; flex-wrap:wrap; gap:14px 30px; align-items:center;}
+  .contact-row a{
+    font-family:var(--font-mono); font-size:14px; text-decoration:none; color:var(--ink);
+    border-bottom:1px solid var(--accent); padding-bottom:1px;
+  }
+  .contact-row a:hover{color:var(--accent-ink);}
+  .fineprint{margin-top:36px; color:var(--ink-soft); font-size:12.5px; font-family:var(--font-mono);}
+
+  /* keyboard focus */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal); outline-offset:2px; border-radius:3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth;} }
+
+  /* nav underline */
+  nav .links a{position:relative; padding-bottom:3px;}
+  nav .links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+    background:var(--accent-ink); transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  nav .links a:hover::after, nav .links a:focus-visible::after{transform:scaleX(1);}
+
+  /* hero decorative backdrop */
+  .hero{position:relative; overflow:hidden;}
+  .hero::before, .hero::after{
+    content:""; position:absolute; border-radius:50%; filter:blur(60px); z-index:0; pointer-events:none;
+  }
+  .hero::before{ width:380px; height:380px; background:var(--accent); opacity:.22; top:-120px; right:-80px; }
+  .hero::after{ width:300px; height:300px; background:var(--teal); opacity:.20; bottom:-100px; right:160px; }
+  .hero .blob{
+    position:absolute; width:300px; height:300px; border-radius:50%; filter:blur(70px);
+    background:var(--c-purple-ink, var(--c-purple)); opacity:.16; top:30px; left:-150px; z-index:0; pointer-events:none;
+  }
+  .hero > *{position:relative; z-index:1;}
+
+  /* hover interactions */
+  .card{transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;}
+  .tag{transition:background .2s ease, color .2s ease;}
+  .repo-link{transition:gap .2s ease;}
+  .repo-link:hover{gap:9px;}
+
+  /* scroll reveal — default fully visible; only animates once .js is set (sync, pre-paint) and motion is allowed */
+  @media (prefers-reduced-motion: no-preference){
+    .js .reveal{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease;}
+    .js .reveal.in-view{opacity:1; transform:none;}
+    .work-grid .reveal:nth-child(1){transition-delay:0s}
+    .work-grid .reveal:nth-child(2){transition-delay:.06s}
+    .work-grid .reveal:nth-child(3){transition-delay:.12s}
+    .work-grid .reveal:nth-child(4){transition-delay:.18s}
+    .work-grid .reveal:nth-child(5){transition-delay:.24s}
+    .cap-grid .reveal:nth-child(1){transition-delay:0s}
+    .cap-grid .reveal:nth-child(2){transition-delay:.06s}
+    .cap-grid .reveal:nth-child(3){transition-delay:.12s}
+    .cap-grid .reveal:nth-child(4){transition-delay:.18s}
+  }
+
+  /* project accent colors */
+  .card.clr-amber{--card-accent: var(--accent-ink);}
+  .card.clr-rose{--card-accent: var(--c-rose-ink, var(--c-rose));}
+  .card.clr-indigo{--card-accent: var(--c-indigo-ink, var(--c-indigo));}
+  .card.clr-green{--card-accent: var(--c-green-ink, var(--c-green));}
+  .card.clr-purple{--card-accent: var(--c-purple-ink, var(--c-purple));}
+  .clr-teal{--card-accent: var(--teal);}
+
+  .card{border-top:3px solid var(--card-accent, var(--line));}
+  .card .kicker{color:var(--card-accent, var(--teal));}
+  .card .repo-link{color:var(--card-accent, var(--accent-ink));}
+  .card .tag{
+    background:color-mix(in srgb, var(--card-accent, var(--teal)) 16%, var(--tag-bg));
+    color:color-mix(in srgb, var(--card-accent, var(--teal)) 65%, var(--ink-soft));
+    border-color:color-mix(in srgb, var(--card-accent, var(--teal)) 32%, var(--line));
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:color-mix(in srgb, var(--card-accent, var(--accent-ink)) 45%, var(--line));
+    box-shadow:0 4px 10px rgba(17,22,29,.06), 0 20px 36px color-mix(in srgb, var(--card-accent, var(--ink)) 24%, transparent);
+  }
+  .card:hover .tag{background:color-mix(in srgb, var(--card-accent, var(--teal)) 18%, var(--tag-bg));}
+
+  /* capability number colors */
+  .cap:nth-of-type(1) .num{color:var(--accent-ink);}
+  .cap:nth-of-type(2) .num{color:var(--teal);}
+  .cap:nth-of-type(3) .num{color:var(--c-indigo-ink, var(--c-indigo));}
+  .cap:nth-of-type(4) .num{color:var(--c-rose-ink, var(--c-rose));}
+
+  /* section index marks */
+  #work h2.sectitle::before, #capabilities h2.sectitle::before,
+  #stack h2.sectitle::before, #experience h2.sectitle::before,
+  #contact h2.sectitle::before{
+    content:""; display:inline-block; width:10px; height:10px; border-radius:2px;
+    margin-right:10px; vertical-align:middle;
+  }
+  #work h2.sectitle::before{background:var(--accent-ink);}
+  #capabilities h2.sectitle::before{background:var(--c-indigo-ink, var(--c-indigo));}
+  #stack h2.sectitle::before{background:var(--teal);}
+  #experience h2.sectitle::before{background:var(--c-rose-ink, var(--c-rose));}
+  #contact h2.sectitle::before{background:var(--c-green-ink, var(--c-green));}
+
+  /* timeline rows */
+  .trow{
+    transition:background .2s ease, padding-left .2s ease;
+    border-left:3px solid var(--card-accent, var(--line)); padding-left:14px;
+  }
+  .trow:hover{background:color-mix(in srgb, var(--card-accent, var(--teal)) 6%, transparent); padding-left:20px;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav class="wrap">
+    <span class="mark">SH / backend</span>
+    <span class="links">
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </span>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="blob" aria-hidden="true"></div>
+    <p class="eyebrow">Cairo, Egypt</p>
+    <h1>Samer Hassan</h1>
+    <p class="role">Backend / Fullstack Software Engineer — multi-tenant SaaS, production LLM features, payment &amp; compliance integrations.</p>
+    <p class="summary">
+      I ship backend systems across a portfolio of 10+ concurrent client SaaS products —
+      legal tech, loyalty platforms, e-commerce, freelance marketplaces, ad-tech, real-estate
+      ERP, HR and delivery logistics. Along the way I've built two production LLM-powered
+      features end-to-end: an AI assistant that drafts verified documents from source records,
+      and a free-text ordering assistant that turns a plain message into a real shopping cart.
+    </p>
+    <div class="meta">
+      <span>✉ arch.samerhassan@gmail.com <button class="copybtn" id="copyEmailBtn" type="button">copy</button></span>
+      <span>→ <a href="https://github.com/samerhassan95" target="_blank" rel="noopener">github.com/samerhassan95</a></span>
+      <span>→ <a href="https://linkedin.com/in/samer1995" target="_blank" rel="noopener">linkedin.com/in/samer1995</a></span>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2 class="sectitle">Selected work</h2>
+    <p class="secnote">Production backends, picked for what they actually shipped — not just the stack they're written in.</p>
+    <div class="work-grid">
+
+      <div class="card flagship reveal clr-amber">
+        <span class="kicker">Flagship · 575+ commits</span>
+        <h3>Nazifah — laundry delivery marketplace</h3>
+        <p>
+          Sole backend developer for a pickup/delivery marketplace connecting clients, drivers
+          and laundry vendors. Built <strong>Smart Order</strong>: clients write their order in
+          free-form Arabic or English text, and the backend turns it into a real cart via the
+          Claude API, grounded against the branch's live catalog, with a clarification flow for
+          anything ambiguous. Also: real Moyasar subscription payments, Google Maps-based dynamic
+          delivery pricing, and automated order-receipt confirmation.
+        </p>
+        <div class="tags">
+          <span class="tag">Laravel</span><span class="tag">Claude API</span><span class="tag">Moyasar</span>
+          <span class="tag">Google Maps API</span><span class="tag">Firebase</span><span class="tag">WhatsApp API</span>
+        </div>
+        <a class="repo-link" href="https://github.com/samerhassan95/nazifah-back" target="_blank" rel="noopener">View repository</a>
+      </div>
+
+      <div class="card reveal clr-rose">
+        <span class="kicker">Social commerce</span>
+        <h3>Kadin</h3>
+        <p>Laravel API for a social-commerce app — a Reels/Stories feed plus a multi-vendor marketplace, cart and wishlist, paired with a separate Next.js storefront and admin panel.</p>
+        <div class="tags"><span class="tag">Laravel</span><span class="tag">Redis</span><span class="tag">ar/en</span></div>
+        <a class="repo-link" href="https://github.com/samerhassan95/kadin-backend" target="_blank" rel="noopener">View repository</a>
+      </div>
+
+      <div class="card reveal clr-indigo">
+        <span class="kicker">Multi-tenant</span>
+        <h3>Togaar</h3>
+        <p>Multi-tenant e-commerce storefront with a merchant dashboard and real-time push notifications for merchant staff.</p>
+        <div class="tags"><span class="tag">Laravel</span><span class="tag">TypeScript</span><span class="tag">FCM</span></div>
+        <a class="repo-link" href="https://github.com/samerhassan95/Togaar" target="_blank" rel="noopener">View repository</a>
+      </div>
+
+      <div class="card reveal clr-green">
+        <span class="kicker">Compliance</span>
+        <h3>POS Pro</h3>
+        <p>Modular point-of-sale system with ZATCA e-invoicing compliance, Arabic localization, barcode scanning and reservations.</p>
+        <div class="tags"><span class="tag">Laravel</span><span class="tag">ZATCA</span><span class="tag">Arabic</span></div>
+        <a class="repo-link" href="https://github.com/samerhassan95/pospro" target="_blank" rel="noopener">View repository</a>
+      </div>
+
+      <div class="card reveal clr-purple">
+        <span class="kicker">Compliance</span>
+        <h3>ZATCA Proxy</h3>
+        <p>Standalone service proxying Saudi Arabia's ZATCA e-invoicing requirements for client systems — built and shipped to production.</p>
+        <div class="tags"><span class="tag">Laravel 11/12</span><span class="tag">REST</span></div>
+        <a class="repo-link" href="https://github.com/samerhassan95/zatca-proxy" target="_blank" rel="noopener">View repository</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <h2 class="sectitle">What I build with</h2>
+    <div class="cap-grid">
+      <div class="cap reveal">
+        <span class="num">01</span>
+        <div><h4>AI / LLM integration</h4><p>Claude API with structured outputs, catalog- and document-grounded generation, RAG pipelines — shipped as real product features, not demos.</p></div>
+      </div>
+      <div class="cap reveal">
+        <span class="num">02</span>
+        <div><h4>Multi-tenant SaaS architecture</h4><p>Per-tenant isolation and scaling across a portfolio of concurrent products, from greenfield builds to production hardening.</p></div>
+      </div>
+      <div class="cap reveal">
+        <span class="num">03</span>
+        <div><h4>Payments &amp; compliance</h4><p>Moyasar checkout and subscription billing; ZATCA e-invoicing integrations for the Saudi market.</p></div>
+      </div>
+      <div class="cap reveal">
+        <span class="num">04</span>
+        <div><h4>Messaging &amp; notifications</h4><p>Firebase Cloud Messaging and WhatsApp Business API, built bilingual (Arabic/English) by default.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2 class="sectitle">Stack</h2>
+    <div class="stack-row reveal clr-amber"><span class="label">Languages</span><span class="vals">PHP · Python · JavaScript / TypeScript</span></div>
+    <div class="stack-row reveal clr-teal"><span class="label">Backend</span><span class="vals">Laravel · NestJS · Express.js · Django</span></div>
+    <div class="stack-row reveal clr-indigo"><span class="label">Frontend</span><span class="vals">React · Next.js · Vue.js · Angular</span></div>
+    <div class="stack-row reveal clr-green"><span class="label">Data</span><span class="vals">PostgreSQL · MySQL · MongoDB</span></div>
+    <div class="stack-row reveal clr-rose"><span class="label">Infra</span><span class="vals">Docker · GitHub Actions · CloudPanel</span></div>
+  </section>
+
+  <section id="experience">
+    <h2 class="sectitle">Experience</h2>
+    <div class="timeline">
+      <div class="trow reveal clr-amber">
+        <div class="dates">Dec 2025 — present</div>
+        <div><div class="role">Backend Developer</div><div class="org">Codgoo, Cairo</div></div>
+      </div>
+      <div class="trow reveal clr-teal">
+        <div class="dates">Nov 2023 — Dec 2025</div>
+        <div><div class="role">Backend Developer</div><div class="org">Femto Trade, Cairo</div></div>
+      </div>
+      <div class="trow reveal clr-indigo">
+        <div class="dates">Feb 2023 — Nov 2023</div>
+        <div><div class="role">Software Engineer</div><div class="org">PATH2LIVE, London (remote)</div></div>
+      </div>
+      <div class="trow reveal clr-rose">
+        <div class="dates">Jan 2022 — Oct 2022</div>
+        <div><div class="role">Software Developer</div><div class="org">Yodawy, Cairo</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap" id="contact">
+  <h2 class="sectitle">Get in touch</h2>
+  <div class="contact-row">
+    <a href="mailto:arch.samerhassan@gmail.com">arch.samerhassan@gmail.com</a>
+    <a href="https://github.com/samerhassan95" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/samer1995" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <p class="fineprint">Cairo, Egypt — open to backend and fullstack roles.</p>
+</footer>
+
+<script>
+  const btn = document.getElementById('copyEmailBtn');
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('arch.samerhassan@gmail.com');
+      btn.textContent = 'copied';
+      btn.setAttribute('data-copied', '1');
+      setTimeout(() => { btn.textContent = 'copy'; btn.removeAttribute('data-copied'); }, 1800);
+    } catch (e) { /* clipboard unavailable in this viewer */ }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in-view'));
+  }
+</script>
+
+</body>
+</html>
